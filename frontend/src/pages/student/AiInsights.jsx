@@ -8,7 +8,49 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { apiFetch } from "@/lib/store";
-import { Sparkles, Target, TrendingUp, MessageSquare, Send, Bot } from "lucide-react";
+import { Sparkles, Target, TrendingUp, MessageSquare, Send, Bot, Globe } from "lucide-react";
+
+function Portfolio() {
+  const [url, setUrl] = useState("");
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const run = async () => {
+    if (!url.trim()) { toast.error("Enter a URL"); return; }
+    const u = url.startsWith("http") ? url : `https://${url}`;
+    setLoading(true); setData(null);
+    try { setData(await apiFetch("/ai/portfolio", { method: "POST", body: JSON.stringify({ url: u }) })); }
+    catch (e) { toast.error(e.message); } finally { setLoading(false); }
+  };
+  return (
+    <div className="space-y-6" data-testid="ai-portfolio">
+      <div className="flex gap-2">
+        <Input value={url} onChange={e => setUrl(e.target.value)} placeholder="your-portfolio.com" data-testid="portfolio-url" />
+        <Button onClick={run} disabled={loading} data-testid="run-portfolio"><Sparkles className="w-4 h-4 mr-2" />{loading ? "Analyzing..." : "Analyze"}</Button>
+      </div>
+      {loading && <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">{[1,2,3,4,5,6,7].map(i=><Skeleton key={i} className="h-32 rounded-xl"/>)}</div>}
+      {data?.error && <div className="border border-destructive/30 bg-destructive/5 text-destructive rounded-xl p-4 text-sm">{data.error}</div>}
+      {data && !data.error && (<>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <ScoreCard label="Overall" value={data.overall} />
+          <ScoreCard label="Performance" value={data.performance} />
+          <ScoreCard label="SEO" value={data.seo} />
+          <ScoreCard label="Accessibility" value={data.accessibility} />
+          <ScoreCard label="Mobile" value={data.mobile} />
+          <ScoreCard label="UI/UX" value={data.uiux} />
+          <ScoreCard label="Projects" value={data.projectQuality} />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[["Strengths", data.strengths, "text-success"], ["Issues", data.issues, "text-destructive"], ["Recommendations", data.recommendations, "text-accent"]].map(([t, arr, c]) => (
+            <div key={t} className="border border-border rounded-xl p-5">
+              <div className={`text-xs tracking-[0.2em] uppercase font-semibold ${c}`}>{t}</div>
+              <ul className="mt-3 space-y-1.5 text-sm">{(arr||[]).map((x,i)=><li key={i}>• {x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </>)}
+    </div>
+  );
+}
 import { toast } from "sonner";
 
 function ScoreCard({ label, value, tone = "accent" }) {
@@ -177,11 +219,12 @@ export default function AiInsights() {
           <p className="text-muted-foreground mt-2">Four intelligent tools to accelerate your placement journey — powered by Claude Sonnet 4.5.</p>
         </div>
         <Tabs defaultValue="readiness">
-          <TabsList className="grid grid-cols-2 md:grid-cols-4 mb-8">
+          <TabsList className="grid grid-cols-2 md:grid-cols-5 mb-8">
             <TabsTrigger value="readiness" data-testid="tab-readiness"><Target className="w-3.5 h-3.5 mr-1.5" /> Readiness</TabsTrigger>
             <TabsTrigger value="skill-gap" data-testid="tab-skill-gap"><TrendingUp className="w-3.5 h-3.5 mr-1.5" /> Skill Gap</TabsTrigger>
             <TabsTrigger value="job-success" data-testid="tab-job-success"><Sparkles className="w-3.5 h-3.5 mr-1.5" /> Job Success</TabsTrigger>
             <TabsTrigger value="mentor" data-testid="tab-mentor"><MessageSquare className="w-3.5 h-3.5 mr-1.5" /> Coach</TabsTrigger>
+            <TabsTrigger value="portfolio" data-testid="tab-portfolio"><Globe className="w-3.5 h-3.5 mr-1.5" /> Portfolio</TabsTrigger>
           </TabsList>
           <TabsContent value="readiness"><Readiness /></TabsContent>
           <TabsContent value="skill-gap"><JobInsight kind="skill-gap" /></TabsContent>

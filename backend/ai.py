@@ -45,6 +45,19 @@ async def job_success_predictor(user, profile, job):
               "strengths: [string], weaknesses: [string], improvementSuggestions: [string]}")
     return await _ask(sys, prompt)
 
+async def analyze_portfolio(url: str):
+    import requests
+    from urllib.parse import urlparse
+    try:
+        r = requests.get(url, timeout=10, headers={"User-Agent": "Placera/1.0"})
+        html = r.text[:30000]
+        signals = {"status": r.status_code, "size_kb": len(r.content)//1024, "response_ms": int(r.elapsed.total_seconds()*1000), "has_viewport": 'name="viewport"' in html, "has_title": "<title>" in html, "img_count": html.count("<img"), "alt_count": html.count("alt="), "h1_count": html.count("<h1"), "domain": urlparse(url).netloc}
+    except Exception as e:
+        return {"error": f"Could not fetch URL: {e}"}
+    sys = "You are a senior portfolio reviewer. Return ONLY JSON."
+    prompt = f"Analyze this portfolio at {url}.\nSignals: {signals}\nHTML head excerpt: {html[:4000]}\n\nReturn JSON: {{overall:int, performance:int, seo:int, accessibility:int, mobile:int, uiux:int, projectQuality:int, strengths:[string], issues:[string], recommendations:[string]}} — scores 0-100."
+    return await _ask(sys, prompt)
+
 async def career_mentor_chat(user, profile, session_id: str, message: str):
     sys = ("You are 'Placera Coach' — a friendly, sharp career mentor for students. "
            "Be concise (under 180 words). Give actionable, specific advice. Reference the student's actual skills/bio when helpful.\n\n"

@@ -293,7 +293,15 @@ async def admin_users(user: dict = Depends(require_role("admin"))):
 async def root(): return {"app": "Placera API", "status": "ok"}
 
 # --- AI features ---
-from ai import readiness_score, skill_gap, job_success_predictor, career_mentor_chat
+from ai import readiness_score, skill_gap, job_success_predictor, career_mentor_chat, analyze_portfolio
+
+class PortfolioIn(BaseModel):
+    url: str
+
+@api.post("/ai/portfolio")
+async def ai_portfolio(body: PortfolioIn, user: dict = Depends(require_role("student"))):
+    return await analyze_portfolio(body.url)
+
 
 async def _profile_or_400(uid):
     p = await db.student_profiles.find_one({"userId": uid})
