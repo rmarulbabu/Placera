@@ -1,71 +1,70 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { db } from "./mockData";
+
+const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const TOKEN_KEY = "placera_token";
 
 const AuthContext = createContext(null);
+
+function getToken() { return localStorage.getItem(TOKEN_KEY); }
+function setToken(t) { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); }
+
+export async function apiFetch(path, opts = {}) {
+  const headers = { "Content-Type": "application/json", ...(opts.headers || {}) };
+  const token = getToken();
+  if (token) headers["Authorization"] = `Bearer ${token}`;
+  const res = await fetch(`${API}${path}`, { ...opts, headers, credentials: "include" });
+  const text = await res.text();
+  const data = text ? JSON.parse(text) : null;
+  if (!res.ok) {
+    const detail = data?.detail;
+    const msg = typeof detail === "string" ? detail : Array.isArray(detail) ? detail.map((e) => e.msg || JSON.stringify(e)).join(" ") : `Request failed (${res.status})`;
+    throw new Error(msg);
+  }
+  return data;
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const saved = localStorage.getItem("placera_currentUser");
-    if (saved) setUser(JSON.parse(saved));
-    setLoading(false);
+    const token = getToken();
+    if (!token) { setLoading(false); return; }
+    apiFetch("/auth/me").then(setUser).catch(() => setToken(null)).finally(() => setLoading(false));
   }, []);
 
-  const login = (email, password) => {
-    const u = db.findUserByEmail(email);
-    if (!u) return { error: "No account found with that email." };
-    if (u.password !== password) return { error: "Incorrect password." };
-    const safe = { ...u }; delete safe.password;
-    localStorage.setItem("placera_currentUser", JSON.stringify(safe));
-    setUser(safe);
-    return { user: safe };
+  const login = async (email, password) => {
+    try {
+      const { user, token } = await apiFetch("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+      setToken(token); setUser(user);
+      return { user };
+    } catch (e) { return { error: e.message }; }
   };
 
-  const signup = ({ name, email, password, role }) => {
-    if (db.findUserByEmail(email)) return { error: "Email already registered." };
-    const id = `u_${Date.now()}`;
-    const u = {
-      id, name, email, password, role,
-      avatarUrl: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(email)}`,
-      isVerified: true,
-      createdAt: new Date().toISOString(),
-    };
-    db.addUser(u);
-    if (role === "student") {
-      db.upsertStudentProfile({ userId: id, bio: "", skills: [], resumeUrl: "", education: [], experience: [], links: {}, profileCompletion: 20 });
-    } else if (role === "recruiter") {
-      db.upsertRecruiterProfile({ userId: id, companyName: "", logoUrl: "", website: "", about: "", isVerified: false });
-    }
-    const safe = { ...u }; delete safe.password;
-    localStorage.setItem("placera_currentUser", JSON.stringify(safe));
-    setUser(safe);
-    return { user: safe };
+  const signup = async ({ name, email, password, role }) => {
+    try {
+      const { user, token } = await apiFetch("/auth/register", { method: "POST", body: JSON.stringify({ name, email, password, role }) });
+      setToken(token); setUser(user);
+      return { user };
+    } catch (e) { return { error: e.message }; }
   };
 
-  const logout = () => {
-    localStorage.removeItem("placera_currentUser");
-    setUser(null);
+  const logout = async () => {
+    try { await apiFetch("/auth/logout", { method: "POST" }); } catch {}
+    setToken(null); setUser(null);
   };
 
-  return (
-    <AuthContext.Provider value={{ user, loading, login, signup, logout, setUser }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={{ user, loading, login, signup, logout, setUser }}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);
 
-// Theme management
 export function useTheme() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("placera_theme") || "light");
+  const [theme, setThemeState] = useState(() => localStorage.getItem("placera_theme") || "light");
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === "dark") root.classList.add("dark");
-    else root.classList.remove("dark");
+    if (theme === "dark") root.classList.add("dark"); else root.classList.remove("dark");
     localStorage.setItem("placera_theme", theme);
   }, [theme]);
-  return { theme, setTheme, toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) };
+  return { theme, setTheme: setThemeState, toggle: () => setThemeState((t) => (t === "dark" ? "light" : "dark")) };
 }

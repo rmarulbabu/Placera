@@ -15,19 +15,13 @@ export default function Signup() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [submitting, setSubmitting] = useState(false);
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
-    if (form.password.length < 6) {
-      toast.error("Password must be at least 6 characters.");
-      return;
-    }
+    if (form.password.length < 6) { toast.error("Password must be at least 6 characters."); return; }
     setSubmitting(true);
-    const res = signup({ ...form, role });
+    const res = await signup({ ...form, role });
     setSubmitting(false);
-    if (res.error) {
-      toast.error(res.error);
-      return;
-    }
+    if (res.error) { toast.error(res.error); return; }
     toast.success(`Welcome to Placera, ${res.user.name}!`);
     navigate(role === "student" ? "/jobs" : role === "recruiter" ? "/recruiter" : "/admin");
   };

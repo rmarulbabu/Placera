@@ -114,7 +114,7 @@ export default function Navbar({ variant = "marketing" }) {
                     <LayoutDashboard className="w-4 h-4 mr-2" /> Dashboard
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => { logout(); navigate("/"); }} data-testid="menu-logout">
+                  <DropdownMenuItem onClick={async () => { await logout(); navigate("/"); }} data-testid="menu-logout">
                     <LogOut className="w-4 h-4 mr-2" /> Log out
                   </DropdownMenuItem>
                 </DropdownMenuContent>

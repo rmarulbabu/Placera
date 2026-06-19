@@ -21,15 +21,12 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
-    const res = login(email.trim(), password);
+    const res = await login(email.trim(), password);
     setSubmitting(false);
-    if (res.error) {
-      toast.error(res.error);
-      return;
-    }
+    if (res.error) { toast.error(res.error); return; }
     toast.success(`Welcome back, ${res.user.name}`);
     if (res.user.role === "student") navigate("/jobs");
     else if (res.user.role === "recruiter") navigate("/recruiter");
