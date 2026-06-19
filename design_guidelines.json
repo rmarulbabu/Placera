@@ -1,0 +1,122 @@
+{
+  "theme": {
+    "archetype": "4 (Swiss & High-Contrast)",
+    "description": "Clean SaaS (Linear/Notion-like). Authority, clarity, function-first. The interface defaults to whitespace and zero visual noise.",
+    "mode": "system-aware (light/dark with toggle)"
+  },
+  "colors": {
+    "light": {
+      "background": "#FFFFFF",
+      "surface": "#F4F4F5",
+      "primary": "#000000",
+      "primary_foreground": "#FFFFFF",
+      "accent": "#0047FF", 
+      "accent_foreground": "#FFFFFF",
+      "muted": "#A1A1AA",
+      "border": "#E4E4E7",
+      "text": "#09090B",
+      "status": {
+        "success": "#10B981",
+        "warning": "#F59E0B",
+        "error": "#EF4444",
+        "info": "#3B82F6"
+      }
+    },
+    "dark": {
+      "background": "#000000",
+      "surface": "#09090B",
+      "primary": "#FFFFFF",
+      "primary_foreground": "#000000",
+      "accent": "#3B82F6", 
+      "accent_foreground": "#FFFFFF",
+      "muted": "#52525B",
+      "border": "#27272A",
+      "text": "#FAFAFA",
+      "status": {
+        "success": "#059669",
+        "warning": "#D97706",
+        "error": "#DC2626",
+        "info": "#2563EB"
+      }
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl sm:text-6xl tracking-tighter font-medium leading-tight",
+      "h2": "text-3xl sm:text-4xl tracking-tight font-medium leading-tight",
+      "h3": "text-xl sm:text-2xl tracking-tight font-medium",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-muted-foreground",
+      "overline": "text-xs tracking-[0.2em] uppercase font-semibold text-muted-foreground"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing: Use p-8 or p-12 for containers. Containers with borders MUST have padding on text.",
+    "grids": {
+      "landing": "Bento 'Tetris' grid: grid-cols-1 md:grid-cols-12 gap-8. Span logic: 8/4 or 6/6 with asymmetry.",
+      "dashboard": "Control Room Grid: grid-cols-1 lg:grid-cols-4 gap-6. Dense, height matching (h-full), 1px solid borders."
+    },
+    "borders": "rounded-xl for main cards, rounded-md for interactive elements (buttons/inputs). Use 1px border instead of soft shadows to ground elements.",
+    "shadows": "Minimal. Use flat solid colors with 1px borders. Add shadow-sm for interactive hover states (buttons)."
+  },
+  "components": {
+    "buttons": "Flat design. Primary button is high contrast (Black in light mode, White in dark mode). Accent button is Cobalt Blue. Include hover:translate-y-[-1px] and transition-transform.",
+    "cards": "Cardless look or flat panels with 1px border-border. No heavy shadows.",
+    "kanban": "Background bg-surface. Columns with 1px border. Drag items have shadow-sm on hover.",
+    "navigation": "Crystal Glassmorphism: backdrop-blur-xl bg-background/70 border-b border-border/40 z-50 sticky top-0.",
+    "inputs": "Shadcn defaults customized to match flat aesthetic. focus:ring-2 focus:ring-accent focus:border-accent.",
+    "icons": "Use @phosphor-icons/react (Duotone). Requires installation: `yarn add @phosphor-icons/react`.",
+    "testing": "All interactive and key informational elements MUST include a `data-testid` attribute (kebab-case, role-based)."
+  },
+  "pages": {
+    "landing": "AI-native hero demo feel. Minimalist bento grids. Highlight user outcomes. Monochrome customer logos strip.",
+    "student_dashboard": "Sidebar nav, central job feed with dense, highly scan-able cards. Advanced filters in a collapsible sidebar.",
+    "recruiter_dashboard": "ATS pattern. Overview metrics at top (total apps, pending). Recent activity feed. Applicant list with quick action buttons.",
+    "admin_dashboard": "Data-heavy. Use Shadcn charts or Recharts. Sharp edges, strict grid hierarchy."
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxzdHVkZW50JTIwbGFwdG9wfGVufDB8fHx8MTc4MTg2NDUzMHww&ixlib=rb-4.1.0&q=85",
+        "description": "Student working on laptop",
+        "category": "hero_student"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBvZmZpY2V8ZW58MHx8fHwxNzgxODY0NTMwfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Modern glass office hallway",
+        "category": "hero_recruiter"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdHxlbnwwfHx8fDE3ODE4NjQ1MzB8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional woman in gray jacket",
+        "category": "avatar_female"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1560250097-0b93528c311a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdHxlbnwwfHx8fDE3ODE4NjQ1MzB8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional man standing by wall",
+        "category": "avatar_male"
+      },
+      {
+        "url": "https://images.pexels.com/photos/33714875/pexels-photo-33714875.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Tech company badges",
+        "category": "company_logo_placeholder"
+      }
+    ],
+    "guidelines": "Use images selectively. Overlay hero images with bg-black/40 if placing text. Avatars must be rounded-full."
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette. Avoid default Tailwind blue. Use the defined Cobalt Blue accent.",
+    "Do NOT use Inter or Roboto. Use Outfit for headings and Manrope for body text. Include these from Google Fonts in your layout.",
+    "Install @phosphor-icons/react and use it for all icons.",
+    "Implement a dark/light mode toggle that updates the CSS variables matching the palette.",
+    "Ensure the application tracker uses a clean Kanban board style with drag-and-drop affordances (visual only if logic isn't built).",
+    "All interactive elements (buttons, inputs, links, menu items) MUST have a `data-testid` attribute (e.g., `data-testid='login-submit-btn'`).",
+    "Do not use heavy box shadows. Rely on 1px borders (border-border) to define cards and containers. Ensure you build for React .js files not .tsx."
+  ]
+}
