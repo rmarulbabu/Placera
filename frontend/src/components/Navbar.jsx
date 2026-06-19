@@ -22,7 +22,7 @@ export default function Navbar({ variant = "marketing" }) {
 
   const navLinks =
     user?.role === "student"
-      ? [{ to: "/jobs", label: "Jobs" }, { to: "/applications", label: "Applications" }, { to: "/profile", label: "Profile" }]
+      ? [{ to: "/jobs", label: "Jobs" }, { to: "/applications", label: "Applications" }, { to: "/ai", label: "AI Coach" }, { to: "/profile", label: "Profile" }]
       : user?.role === "recruiter"
       ? [{ to: "/recruiter", label: "Dashboard" }, { to: "/recruiter/post", label: "Post a Job" }]
       : user?.role === "admin"

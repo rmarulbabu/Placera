@@ -14,6 +14,7 @@ import StudentDashboard from "@/pages/student/StudentDashboard";
 import JobDetail from "@/pages/student/JobDetail";
 import Applications from "@/pages/student/Applications";
 import StudentProfile from "@/pages/student/StudentProfile";
+import AiInsights from "@/pages/student/AiInsights";
 
 import RecruiterDashboard from "@/pages/recruiter/RecruiterDashboard";
 import PostJob from "@/pages/recruiter/PostJob";
@@ -51,6 +52,7 @@ function App() {
             <Route path="/jobs/:id" element={<ProtectedRoute roles={["student"]}><JobDetail /></ProtectedRoute>} />
             <Route path="/applications" element={<ProtectedRoute roles={["student"]}><Applications /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute roles={["student"]}><StudentProfile /></ProtectedRoute>} />
+            <Route path="/ai" element={<ProtectedRoute roles={["student"]}><AiInsights /></ProtectedRoute>} />
 
             {/* Recruiter */}
             <Route path="/recruiter" element={<ProtectedRoute roles={["recruiter"]}><RecruiterDashboard /></ProtectedRoute>} />

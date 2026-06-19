@@ -292,6 +292,46 @@ async def admin_users(user: dict = Depends(require_role("admin"))):
 @api.get("/")
 async def root(): return {"app": "Placera API", "status": "ok"}
 
+# --- AI features ---
+from ai import readiness_score, skill_gap, job_success_predictor, career_mentor_chat
+
+async def _profile_or_400(uid):
+    p = await db.student_profiles.find_one({"userId": uid})
+    if not p: raise HTTPException(400, "Student profile not found")
+    p.pop("_id", None); return p
+
+@api.get("/ai/readiness")
+async def ai_readiness(user: dict = Depends(require_role("student"))):
+    p = await _profile_or_400(user["id"])
+    return await readiness_score(public_user(user), p)
+
+@api.get("/ai/skill-gap/{jid}")
+async def ai_skill_gap(jid: str, user: dict = Depends(require_role("student"))):
+    j = await db.jobs.find_one({"id": jid})
+    if not j: raise HTTPException(404, "Job not found")
+    j.pop("_id", None)
+    p = await _profile_or_400(user["id"])
+    return await skill_gap(p, j)
+
+@api.get("/ai/job-success/{jid}")
+async def ai_job_success(jid: str, user: dict = Depends(require_role("student"))):
+    j = await db.jobs.find_one({"id": jid})
+    if not j: raise HTTPException(404, "Job not found")
+    j.pop("_id", None)
+    p = await _profile_or_400(user["id"])
+    return await job_success_predictor(public_user(user), p, j)
+
+class MentorIn(BaseModel):
+    message: str
+    sessionId: Optional[str] = None
+
+@api.post("/ai/mentor")
+async def ai_mentor(body: MentorIn, user: dict = Depends(require_role("student"))):
+    p = await _profile_or_400(user["id"])
+    sid = body.sessionId or f"mentor_{user['id']}_{uuid.uuid4().hex[:8]}"
+    reply = await career_mentor_chat(public_user(user), p, sid, body.message)
+    return {"sessionId": sid, "reply": reply}
+
 app.include_router(api)
 app.add_middleware(
     CORSMiddleware,
