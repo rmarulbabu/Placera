@@ -61,6 +61,30 @@ let webpackConfig = {
 };
 
 webpackConfig.devServer = (devServerConfig) => {
+  // Remove deprecated webpack-dev-server v4 options (CRA still emits them, but we have v5)
+  if (devServerConfig.onBeforeSetupMiddleware || devServerConfig.onAfterSetupMiddleware) {
+    const before = devServerConfig.onBeforeSetupMiddleware;
+    const after = devServerConfig.onAfterSetupMiddleware;
+    delete devServerConfig.onBeforeSetupMiddleware;
+    delete devServerConfig.onAfterSetupMiddleware;
+    const originalSetup = devServerConfig.setupMiddlewares;
+    devServerConfig.setupMiddlewares = (middlewares, devServer) => {
+      if (before) before(devServer);
+      const result = originalSetup ? originalSetup(middlewares, devServer) : middlewares;
+      if (after) after(devServer);
+      return result;
+    };
+  }
+  // Migrate deprecated `https` option to v5 `server` option
+  if (devServerConfig.https !== undefined) {
+    if (devServerConfig.https) {
+      devServerConfig.server = typeof devServerConfig.https === 'object'
+        ? { type: 'https', options: devServerConfig.https }
+        : { type: 'https' };
+    }
+    delete devServerConfig.https;
+  }
+
   // Add health check endpoints if enabled
   if (config.enableHealthCheck && setupHealthEndpoints && healthPluginInstance) {
     const originalSetupMiddlewares = devServerConfig.setupMiddlewares;
