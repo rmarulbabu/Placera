@@ -58,7 +58,7 @@ export default function AdminDashboard() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10">
         <div className="mb-8">
           <h1 className="font-display text-3xl sm:text-4xl tracking-tight font-medium">Platform overview</h1>
-          <p className="text-muted-foreground mt-2">Health of LaunchPad at a glance.</p>
+          <p className="text-muted-foreground mt-2">Health of Placera at a glance.</p>
         </div>
 
         {/* Stat grid */}

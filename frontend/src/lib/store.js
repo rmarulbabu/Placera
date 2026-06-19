@@ -8,7 +8,7 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const saved = localStorage.getItem("lp_currentUser");
+    const saved = localStorage.getItem("placera_currentUser");
     if (saved) setUser(JSON.parse(saved));
     setLoading(false);
   }, []);
@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
     if (!u) return { error: "No account found with that email." };
     if (u.password !== password) return { error: "Incorrect password." };
     const safe = { ...u }; delete safe.password;
-    localStorage.setItem("lp_currentUser", JSON.stringify(safe));
+    localStorage.setItem("placera_currentUser", JSON.stringify(safe));
     setUser(safe);
     return { user: safe };
   };
@@ -39,13 +39,13 @@ export function AuthProvider({ children }) {
       db.upsertRecruiterProfile({ userId: id, companyName: "", logoUrl: "", website: "", about: "", isVerified: false });
     }
     const safe = { ...u }; delete safe.password;
-    localStorage.setItem("lp_currentUser", JSON.stringify(safe));
+    localStorage.setItem("placera_currentUser", JSON.stringify(safe));
     setUser(safe);
     return { user: safe };
   };
 
   const logout = () => {
-    localStorage.removeItem("lp_currentUser");
+    localStorage.removeItem("placera_currentUser");
     setUser(null);
   };
 
@@ -60,12 +60,12 @@ export const useAuth = () => useContext(AuthContext);
 
 // Theme management
 export function useTheme() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("lp_theme") || "light");
+  const [theme, setTheme] = useState(() => localStorage.getItem("placera_theme") || "light");
   useEffect(() => {
     const root = document.documentElement;
     if (theme === "dark") root.classList.add("dark");
     else root.classList.remove("dark");
-    localStorage.setItem("lp_theme", theme);
+    localStorage.setItem("placera_theme", theme);
   }, [theme]);
   return { theme, setTheme, toggle: () => setTheme((t) => (t === "dark" ? "light" : "dark")) };
 }

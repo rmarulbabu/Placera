@@ -4,7 +4,8 @@ import { useAuth } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Rocket, ArrowRight, GraduationCap, Building2 } from "lucide-react";
+import { ArrowRight, GraduationCap, Building2 } from "lucide-react";
+import Logo from "@/components/Logo";
 import { toast } from "sonner";
 
 export default function Signup() {
@@ -27,7 +28,7 @@ export default function Signup() {
       toast.error(res.error);
       return;
     }
-    toast.success(`Welcome to LaunchPad, ${res.user.name}!`);
+    toast.success(`Welcome to Placera, ${res.user.name}!`);
     navigate(role === "student" ? "/jobs" : role === "recruiter" ? "/recruiter" : "/admin");
   };
 
@@ -35,10 +36,8 @@ export default function Signup() {
     <div className="min-h-screen flex items-center justify-center p-6 sm:p-12 bg-background">
       <div className="w-full max-w-md">
         <Link to="/" className="inline-flex items-center gap-2 font-display font-semibold text-lg mb-10" data-testid="signup-brand">
-          <span className="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-foreground text-background">
-            <Rocket className="w-4 h-4" />
-          </span>
-          LaunchPad
+          <Logo size={32} />
+          Placera
         </Link>
 
         <h1 className="font-display text-3xl tracking-tight font-medium">Create your account</h1>

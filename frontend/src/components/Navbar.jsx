@@ -3,7 +3,8 @@ import { useAuth, useTheme } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Moon, Sun, Bell, Rocket, LogOut, User as UserIcon, LayoutDashboard } from "lucide-react";
+import { Moon, Sun, Bell, LogOut, User as UserIcon, LayoutDashboard } from "lucide-react";
+import Logo from "@/components/Logo";
 import { db } from "@/lib/mockData";
 import { useEffect, useState } from "react";
 
@@ -32,10 +33,8 @@ export default function Navbar({ variant = "marketing" }) {
     <header className="glass sticky top-0 z-40" data-testid="main-navbar">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-display font-semibold text-lg tracking-tight" data-testid="brand-logo">
-          <span className="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-foreground text-background">
-            <Rocket className="w-4 h-4" />
-          </span>
-          LaunchPad
+          <Logo size={32} />
+          Placera
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -127,7 +126,7 @@ export default function Navbar({ variant = "marketing" }) {
                 <Link to="/login">Log in</Link>
               </Button>
               <Button asChild data-testid="nav-signup">
-                <Link to="/signup">Get started</Link>
+                <Link to="/signup">Get Started with Placera</Link>
               </Button>
             </>
           )}

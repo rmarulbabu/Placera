@@ -33,23 +33,23 @@ export default function Landing() {
             <div className="lg:col-span-7 stagger-in">
               <Badge variant="secondary" className="mb-6 font-normal" data-testid="hero-badge">
                 <span className="w-1.5 h-1.5 rounded-full bg-success mr-2 inline-block" />
-                Now open to early students & recruiters
+                AI-powered career platform · now in early access
               </Badge>
               <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-medium tracking-tighter leading-[1.05]">
-                The internship<br />
-                portal that actually<br />
-                <span className="text-accent">respects your time.</span>
+                Placera —<br />
+                The smarter way to<br />
+                <span className="text-accent">discover internships,<br />placements & careers.</span>
               </h1>
               <p className="mt-6 text-lg text-muted-foreground max-w-xl leading-relaxed">
-                LaunchPad connects ambitious students with vetted recruiters — through smart matching, a real ATS,
-                and a tracker that updates the moment your status changes.
+                Placera connects students, recruiters, and opportunities through AI-powered matching,
+                intelligent career insights, and a modern hiring experience.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-3">
                 <Button size="lg" asChild data-testid="hero-cta-primary">
-                  <Link to="/signup">Get started free <ArrowRight className="w-4 h-4 ml-2" /></Link>
+                  <Link to="/signup">Start Your Career Journey <ArrowRight className="w-4 h-4 ml-2" /></Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild data-testid="hero-cta-secondary">
-                  <Link to="/login">See demo accounts</Link>
+                  <Link to="/login">Explore Placera</Link>
                 </Button>
               </div>
               <div className="mt-8 flex items-center gap-6 text-sm text-muted-foreground">
@@ -105,10 +105,13 @@ export default function Landing() {
       {/* Features */}
       <section id="features" className="max-w-7xl mx-auto px-6 lg:px-8 py-24">
         <div className="max-w-2xl mb-16">
-          <span className="text-xs tracking-[0.2em] uppercase font-semibold text-muted-foreground">Why LaunchPad</span>
+          <span className="text-xs tracking-[0.2em] uppercase font-semibold text-muted-foreground">Why Placera</span>
           <h2 className="font-display text-3xl sm:text-4xl mt-3 tracking-tight font-medium">
-            Built for both sides of the hiring conversation.
+            An AI-powered ecosystem for ambitious careers.
           </h2>
+          <p className="text-muted-foreground mt-3 max-w-xl">
+            Placera helps students discover opportunities, improve employability, and get hired faster — while giving recruiters a modern, intelligent hiring experience.
+          </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border rounded-xl overflow-hidden border border-border">
           {FEATURES.map((f) => (
@@ -157,11 +160,11 @@ export default function Landing() {
             Stop hunting. Start landing.
           </h2>
           <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-            Join thousands of students and recruiters already using LaunchPad. Free forever for students.
+            Join thousands of students and recruiters already using Placera. Free forever for students.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button size="lg" asChild data-testid="cta-bottom-signup">
-              <Link to="/signup">Create your account <ArrowRight className="w-4 h-4 ml-2" /></Link>
+              <Link to="/signup">Get Started with Placera <ArrowRight className="w-4 h-4 ml-2" /></Link>
             </Button>
             <Button size="lg" variant="outline" asChild data-testid="cta-bottom-recruiter">
               <Link to="/signup">I'm a recruiter</Link>
@@ -172,7 +175,7 @@ export default function Landing() {
 
       <footer className="border-t border-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-          <div>© {new Date().getFullYear()} LaunchPad. Crafted for ambitious students.</div>
+          <div>© {new Date().getFullYear()} Placera. AI-powered careers for ambitious students.</div>
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-foreground transition-colors">Privacy</a>
             <a href="#" className="hover:text-foreground transition-colors">Terms</a>

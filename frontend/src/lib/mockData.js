@@ -1,4 +1,4 @@
-// Mock seed data for LaunchPad — fully persisted in localStorage
+// Mock seed data for Placera — fully persisted in localStorage
 
 const SKILLS = ["React", "Node.js", "Python", "TypeScript", "Go", "AWS", "Docker", "PostgreSQL", "MongoDB", "TailwindCSS", "Figma", "Product Design", "Data Analysis", "Machine Learning", "Java", "C++"];
 
@@ -26,12 +26,17 @@ function randSubset(arr, n) {
 }
 
 export function seedDatabase() {
-  if (localStorage.getItem("lp_seeded") === "v2") return;
+  // One-time migration: clear old LaunchPad-era keys
+  if (localStorage.getItem("placera_migrated") !== "1") {
+    ["lp_users", "lp_studentProfiles", "lp_recruiterProfiles", "lp_jobs", "lp_applications", "lp_notifications", "lp_savedJobs", "lp_seeded", "lp_currentUser", "lp_theme"].forEach((k) => localStorage.removeItem(k));
+    localStorage.setItem("placera_migrated", "1");
+  }
+  if (localStorage.getItem("placera_seeded") === "v1") return;
 
   const users = [
-    { id: "u_student", name: "Aarav Sharma", email: "student@launchpad.dev", password: "demo123", role: "student", avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=aarav", isVerified: true, createdAt: new Date().toISOString() },
-    { id: "u_recruiter", name: "Maya Chen", email: "recruiter@launchpad.dev", password: "demo123", role: "recruiter", avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=maya", isVerified: true, createdAt: new Date().toISOString() },
-    { id: "u_admin", name: "Admin", email: "admin@launchpad.dev", password: "demo123", role: "admin", avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=admin", isVerified: true, createdAt: new Date().toISOString() },
+    { id: "u_student", name: "Aarav Sharma", email: "student@placera.app", password: "demo123", role: "student", avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=aarav", isVerified: true, createdAt: new Date().toISOString() },
+    { id: "u_recruiter", name: "Maya Chen", email: "recruiter@placera.app", password: "demo123", role: "recruiter", avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=maya", isVerified: true, createdAt: new Date().toISOString() },
+    { id: "u_admin", name: "Admin", email: "admin@placera.app", password: "demo123", role: "admin", avatarUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=admin", isVerified: true, createdAt: new Date().toISOString() },
   ];
 
   const studentProfile = {
@@ -58,7 +63,6 @@ export function seedDatabase() {
     isVerified: true,
   };
 
-  // Generate ~12 jobs
   const jobs = [];
   for (let i = 0; i < 12; i++) {
     const company = rand(COMPANIES);
@@ -90,13 +94,12 @@ export function seedDatabase() {
     });
   }
 
-  // Some applications for the demo student
   const statuses = ["Applied", "Under Review", "Shortlisted", "Interview", "Selected"];
   const applications = jobs.slice(0, 5).map((j, idx) => ({
     id: `a_${idx + 1}`,
     studentId: "u_student",
     studentName: "Aarav Sharma",
-    studentAvatar: studentProfile ? "https://api.dicebear.com/7.x/avataaars/svg?seed=aarav" : null,
+    studentAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=aarav",
     jobId: j.id,
     jobTitle: j.title,
     companyName: j.companyName,
@@ -107,7 +110,6 @@ export function seedDatabase() {
     statusHistory: [{ status: "Applied", at: new Date(Date.now() - idx * 86400000).toISOString() }],
   }));
 
-  // Other applicants applying to recruiter's first job (j_1)
   const otherApplicants = [
     { name: "Riya Patel", seed: "riya" },
     { name: "Jordan Lee", seed: "jordan" },
@@ -139,14 +141,14 @@ export function seedDatabase() {
     { id: "n_3", userId: "u_recruiter", type: "application", message: "New applicant for Frontend Engineer Intern.", isRead: false, createdAt: new Date(Date.now() - 1800000).toISOString() },
   ];
 
-  localStorage.setItem("lp_users", JSON.stringify(users));
-  localStorage.setItem("lp_studentProfiles", JSON.stringify([studentProfile]));
-  localStorage.setItem("lp_recruiterProfiles", JSON.stringify([recruiterProfile]));
-  localStorage.setItem("lp_jobs", JSON.stringify(jobs));
-  localStorage.setItem("lp_applications", JSON.stringify(applications));
-  localStorage.setItem("lp_notifications", JSON.stringify(notifications));
-  localStorage.setItem("lp_savedJobs", JSON.stringify({ u_student: [] }));
-  localStorage.setItem("lp_seeded", "v2");
+  localStorage.setItem("placera_users", JSON.stringify(users));
+  localStorage.setItem("placera_studentProfiles", JSON.stringify([studentProfile]));
+  localStorage.setItem("placera_recruiterProfiles", JSON.stringify([recruiterProfile]));
+  localStorage.setItem("placera_jobs", JSON.stringify(jobs));
+  localStorage.setItem("placera_applications", JSON.stringify(applications));
+  localStorage.setItem("placera_notifications", JSON.stringify(notifications));
+  localStorage.setItem("placera_savedJobs", JSON.stringify({ u_student: [] }));
+  localStorage.setItem("placera_seeded", "v1");
 }
 
 // CRUD helpers
@@ -154,43 +156,37 @@ const get = (key, def = []) => JSON.parse(localStorage.getItem(key) || JSON.stri
 const set = (key, val) => localStorage.setItem(key, JSON.stringify(val));
 
 export const db = {
-  // Users
-  getUsers: () => get("lp_users"),
-  addUser: (u) => { const users = get("lp_users"); users.push(u); set("lp_users", users); return u; },
-  findUserByEmail: (email) => get("lp_users").find((u) => u.email === email),
+  getUsers: () => get("placera_users"),
+  addUser: (u) => { const users = get("placera_users"); users.push(u); set("placera_users", users); return u; },
+  findUserByEmail: (email) => get("placera_users").find((u) => u.email === email),
 
-  // Jobs
-  getJobs: () => get("lp_jobs"),
-  getJob: (id) => get("lp_jobs").find((j) => j.id === id),
-  addJob: (j) => { const jobs = get("lp_jobs"); jobs.unshift(j); set("lp_jobs", jobs); return j; },
-  updateJob: (id, patch) => { const jobs = get("lp_jobs"); const i = jobs.findIndex((j) => j.id === id); if (i >= 0) { jobs[i] = { ...jobs[i], ...patch }; set("lp_jobs", jobs); } },
-  deleteJob: (id) => { set("lp_jobs", get("lp_jobs").filter((j) => j.id !== id)); },
+  getJobs: () => get("placera_jobs"),
+  getJob: (id) => get("placera_jobs").find((j) => j.id === id),
+  addJob: (j) => { const jobs = get("placera_jobs"); jobs.unshift(j); set("placera_jobs", jobs); return j; },
+  updateJob: (id, patch) => { const jobs = get("placera_jobs"); const i = jobs.findIndex((j) => j.id === id); if (i >= 0) { jobs[i] = { ...jobs[i], ...patch }; set("placera_jobs", jobs); } },
+  deleteJob: (id) => { set("placera_jobs", get("placera_jobs").filter((j) => j.id !== id)); },
 
-  // Applications
-  getApplications: () => get("lp_applications"),
-  addApplication: (a) => { const apps = get("lp_applications"); apps.unshift(a); set("lp_applications", apps); return a; },
-  updateApplication: (id, patch) => { const apps = get("lp_applications"); const i = apps.findIndex((a) => a.id === id); if (i >= 0) { apps[i] = { ...apps[i], ...patch }; set("lp_applications", apps); } },
+  getApplications: () => get("placera_applications"),
+  addApplication: (a) => { const apps = get("placera_applications"); apps.unshift(a); set("placera_applications", apps); return a; },
+  updateApplication: (id, patch) => { const apps = get("placera_applications"); const i = apps.findIndex((a) => a.id === id); if (i >= 0) { apps[i] = { ...apps[i], ...patch }; set("placera_applications", apps); } },
 
-  // Profiles
-  getStudentProfile: (userId) => get("lp_studentProfiles").find((p) => p.userId === userId),
-  upsertStudentProfile: (profile) => { const list = get("lp_studentProfiles"); const i = list.findIndex((p) => p.userId === profile.userId); if (i >= 0) list[i] = profile; else list.push(profile); set("lp_studentProfiles", list); },
-  getRecruiterProfile: (userId) => get("lp_recruiterProfiles").find((p) => p.userId === userId),
-  upsertRecruiterProfile: (profile) => { const list = get("lp_recruiterProfiles"); const i = list.findIndex((p) => p.userId === profile.userId); if (i >= 0) list[i] = profile; else list.push(profile); set("lp_recruiterProfiles", list); },
+  getStudentProfile: (userId) => get("placera_studentProfiles").find((p) => p.userId === userId),
+  upsertStudentProfile: (profile) => { const list = get("placera_studentProfiles"); const i = list.findIndex((p) => p.userId === profile.userId); if (i >= 0) list[i] = profile; else list.push(profile); set("placera_studentProfiles", list); },
+  getRecruiterProfile: (userId) => get("placera_recruiterProfiles").find((p) => p.userId === userId),
+  upsertRecruiterProfile: (profile) => { const list = get("placera_recruiterProfiles"); const i = list.findIndex((p) => p.userId === profile.userId); if (i >= 0) list[i] = profile; else list.push(profile); set("placera_recruiterProfiles", list); },
 
-  // Notifications
-  getNotifications: (userId) => get("lp_notifications").filter((n) => n.userId === userId),
-  addNotification: (n) => { const list = get("lp_notifications"); list.unshift(n); set("lp_notifications", list); },
-  markNotificationRead: (id) => { const list = get("lp_notifications"); const i = list.findIndex((n) => n.id === id); if (i >= 0) { list[i].isRead = true; set("lp_notifications", list); } },
+  getNotifications: (userId) => get("placera_notifications").filter((n) => n.userId === userId),
+  addNotification: (n) => { const list = get("placera_notifications"); list.unshift(n); set("placera_notifications", list); },
+  markNotificationRead: (id) => { const list = get("placera_notifications"); const i = list.findIndex((n) => n.id === id); if (i >= 0) { list[i].isRead = true; set("placera_notifications", list); } },
 
-  // Saved jobs
-  getSavedJobs: (userId) => (get("lp_savedJobs", {})[userId] || []),
+  getSavedJobs: (userId) => (get("placera_savedJobs", {})[userId] || []),
   toggleSavedJob: (userId, jobId) => {
-    const obj = get("lp_savedJobs", {});
+    const obj = get("placera_savedJobs", {});
     const arr = obj[userId] || [];
     const i = arr.indexOf(jobId);
     if (i >= 0) arr.splice(i, 1); else arr.push(jobId);
     obj[userId] = arr;
-    set("lp_savedJobs", obj);
+    set("placera_savedJobs", obj);
     return arr;
   },
 };

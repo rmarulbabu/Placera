@@ -4,13 +4,14 @@ import { useAuth } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Rocket, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Logo from "@/components/Logo";
 import { toast } from "sonner";
 
 const DEMO = [
-  { label: "Student", email: "student@launchpad.dev", to: "/jobs" },
-  { label: "Recruiter", email: "recruiter@launchpad.dev", to: "/recruiter" },
-  { label: "Admin", email: "admin@launchpad.dev", to: "/admin" },
+  { label: "Student", email: "student@placera.app", to: "/jobs" },
+  { label: "Recruiter", email: "recruiter@placera.app", to: "/recruiter" },
+  { label: "Admin", email: "admin@placera.app", to: "/admin" },
 ];
 
 export default function Login() {
@@ -44,14 +45,12 @@ export default function Login() {
     <div className="min-h-screen grid lg:grid-cols-2">
       <div className="hidden lg:flex flex-col justify-between p-12 bg-foreground text-background relative overflow-hidden">
         <Link to="/" className="flex items-center gap-2 font-display font-semibold text-lg relative z-10" data-testid="login-brand">
-          <span className="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-background text-foreground">
-            <Rocket className="w-4 h-4" />
-          </span>
-          LaunchPad
+          <Logo size={32} />
+          Placera
         </Link>
         <div className="relative z-10">
           <blockquote className="font-display text-3xl tracking-tight leading-snug font-medium max-w-md">
-            "LaunchPad helped me land 3 interviews in my first week. The tracker alone is worth it."
+            "Placera helped me land 3 interviews in my first week. The tracker alone is worth it."
           </blockquote>
           <div className="mt-6 text-sm opacity-70">— Riya Patel, CS @ BITS Pilani</div>
         </div>
@@ -62,10 +61,8 @@ export default function Login() {
         <div className="w-full max-w-md">
           <div className="lg:hidden mb-8">
             <Link to="/" className="inline-flex items-center gap-2 font-display font-semibold text-lg">
-              <span className="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-foreground text-background">
-                <Rocket className="w-4 h-4" />
-              </span>
-              LaunchPad
+              <Logo size={32} />
+              Placera
             </Link>
           </div>
           <h1 className="font-display text-3xl tracking-tight font-medium">Welcome back</h1>

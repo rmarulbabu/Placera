@@ -32,7 +32,7 @@ function ProtectedRoute({ children, roles }) {
 function App() {
   useEffect(() => {
     seedDatabase();
-    const saved = localStorage.getItem("lp_theme") || "light";
+    const saved = localStorage.getItem("placera_theme") || "light";
     if (saved === "dark") document.documentElement.classList.add("dark");
   }, []);
 
