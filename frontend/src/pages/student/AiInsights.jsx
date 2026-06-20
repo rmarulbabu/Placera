@@ -208,6 +208,12 @@ function Mentor() {
   );
 }
 
+class ErrorBoundary extends (require("react")).Component {
+  constructor(p){super(p);this.state={e:null}}
+  static getDerivedStateFromError(e){return {e}}
+  render(){return this.state.e?<div className="border border-destructive/30 bg-destructive/5 text-destructive rounded-xl p-6 text-sm">Something went wrong: {String(this.state.e?.message||this.state.e)}. <button className="underline ml-2" onClick={()=>this.setState({e:null})}>Try again</button></div>:this.props.children}
+}
+
 export default function AiInsights() {
   return (
     <div className="min-h-screen bg-background">
@@ -229,7 +235,7 @@ export default function AiInsights() {
           <TabsContent value="readiness"><Readiness /></TabsContent>
           <TabsContent value="skill-gap"><JobInsight kind="skill-gap" /></TabsContent>
           <TabsContent value="job-success"><JobInsight kind="job-success" /></TabsContent>
-          <TabsContent value="mentor"><Mentor /></TabsContent>
+          <TabsContent value="mentor"><ErrorBoundary><Mentor /></ErrorBoundary></TabsContent>
         </Tabs>
       </div>
     </div>
